@@ -2,6 +2,10 @@ import SwiftUI
 import SwiftData
 
 @main struct MyApp: App {
+    init() {
+        Typo.registerBundledFonts()  // 화면 그리기 전에 글꼴부터 등록
+    }
+
     var body: some Scene {
         MenuBarExtra("마스킹", systemImage: "note.text") {
             WriteView()
