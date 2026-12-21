@@ -156,26 +156,12 @@ struct WriteView: View {
         draft = ""
     }
 
-    /// 붙이기: 그날 대표 줄은 하나라서, 다른 줄에 붙어 있던 테이프는 떼고 이 줄에 붙여.
     private func toggleTape(_ entry: Entry) {
-        if entry.style == .taped {
-            entry.style = .plain
-            return
-        }
-        for other in EntryStats.entries(entries, on: entry.createdAt) where other.style == .taped {
-            other.style = .plain
-        }
-        entry.style = .taped
-        entry.tapeColor = tapeColor
+        EntryActions.toggleTape(entry, among: entries, color: tapeColor)
     }
 
     private func toggleMask(_ entry: Entry) {
-        if entry.style == .masked {
-            entry.style = .plain
-        } else {
-            entry.style = .masked
-            entry.tapeColor = tapeColor
-        }
+        EntryActions.toggleMask(entry, color: tapeColor)
     }
 }
 

@@ -30,7 +30,7 @@ struct EntryRow: View {
     }
 }
 
-private struct ActionChip: View {
+struct ActionChip: View {
     let title: String
     let isPrimary: Bool
     let action: () -> Void
