@@ -16,6 +16,8 @@ nonisolated enum Typo {
         }
     }
 
+    static let display   = Font.custom(family, size: 34)  // 메인 창 "12월"
+    static let lineL     = Font.custom(family, size: 20)  // 메인 창 대표 줄
     static let lineM     = Font.custom(family, size: 16)  // v2/Line M (입력칸)
     static let lineS     = Font.custom(family, size: 14)  // v2/Line S (기록 줄)
     static let uiTitle   = Font.custom(family, size: 13)  // v2/UI Title
@@ -23,4 +25,5 @@ nonisolated enum Typo {
     static let caption   = Font.custom(family, size: 11)  // v2/UI Caption
     static let sfCaption = Font.system(size: 11)          // 시간, 단축키 (SF Pro)
     static let sfBody    = Font.system(size: 12)
+    static let sfDay     = Font.system(size: 14)          // 캘린더 날짜 숫자
 }

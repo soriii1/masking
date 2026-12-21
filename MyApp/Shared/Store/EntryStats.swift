@@ -29,4 +29,29 @@ enum EntryStats {
         return visible.first { $0.style == .taped }
             ?? visible.max { $0.createdAt < $1.createdAt }
     }
+
+    /// 지난 날짜에 몰아 쓸 때 저장할 시각. 그날 날짜 + 지금 시:분:초.
+    /// 오늘이면 그냥 지금이야.
+    static func moment(on day: Date, now: Date = .now, calendar: Calendar = .current) -> Date {
+        if calendar.isDate(day, inSameDayAs: now) { return now }
+        let time = calendar.dateComponents([.hour, .minute, .second], from: now)
+        return calendar.date(
+            bySettingHour: time.hour ?? 12, minute: time.minute ?? 0, second: time.second ?? 0, of: day
+        ) ?? day
+    }
+
+    /// 그 달에 테이프 붙인 날 수.
+    static func tapedDays(_ all: [Entry], inMonthOf month: Date, calendar: Calendar = .current) -> Int {
+        let days = all
+            .filter { $0.style == .taped && calendar.isDate($0.createdAt, equalTo: month, toGranularity: .month) }
+            .map { calendar.startOfDay(for: $0.createdAt) }
+        return Set(days).count
+    }
+}
+
+extension Date {
+    /// "19:42" 같은 24시간 표기.
+    var hhmm: String {
+        formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Locale(identifier: "en_GB")))
+    }
 }
