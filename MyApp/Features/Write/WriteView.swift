@@ -6,6 +6,8 @@ struct WriteView: View {
     // SwiftData에서 기록을 최신순으로 바로 읽어와. RN의 useQuery 훅 같은 거고, DB가 바뀌면 화면도 자동 갱신돼.
     @Query(sort: \Entry.createdAt, order: .reverse) private var entries: [Entry]
     @Environment(\.modelContext) private var context
+    // 창을 여는 함수를 환경에서 꺼내 써. RN의 useNavigation() 훅이랑 비슷해.
+    @Environment(\.openWindow) private var openWindow
 
     // UserDefaults에 저장되는 값. RN의 AsyncStorage + useState를 합친 느낌.
     @AppStorage("tapeColor") private var tapeColor: TapeColor = .yellow
@@ -103,8 +105,10 @@ struct WriteView: View {
         HStack {
             Text("오늘 · \(todayEntries.count)줄")
             Spacer()
-            // 메인 창(캘린더)은 다음 단계에서 만들어. 지금은 자리만.
-            Text("모두 보기  ›")
+            Button { AppWindow.openMain(openWindow) } label: {
+                Text("모두 보기  ›").contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
         .font(Typo.caption)
         .foregroundStyle(Palette.pencil)

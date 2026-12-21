@@ -2,10 +2,11 @@ import SwiftUI
 import AppKit
 
 /// ⋯ 버튼 메뉴 (Figma "Menu"). 지금은 테이프 색이랑 종료만.
-/// 무늬, 메인 창, 이번 달 저장, 설정은 해당 단계에서 붙일 거야.
+/// 무늬, 이번 달 저장, 설정은 해당 단계에서 붙일 거야.
 struct TapeMenu: View {
     // @Binding은 부모의 state를 받아서 같이 고치는 것. RN에서 value + onChange props를 한 번에 넘기는 느낌.
     @Binding var selection: TapeColor
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -36,6 +37,25 @@ struct TapeMenu: View {
             .padding(.horizontal, 6)
             .padding(.top, 2)
             .padding(.bottom, 4)
+
+            Rectangle()
+                .fill(Palette.divider)
+                .frame(height: 1)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4)
+
+            Button { AppWindow.openMain(openWindow) } label: {
+                HStack {
+                    Text("메인 창 열기").font(Typo.uiBody).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Text("⌘O").font(Typo.sfBody).foregroundStyle(Palette.pencil)
+                }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut("o")
 
             Rectangle()
                 .fill(Palette.divider)
